@@ -13,57 +13,160 @@ st.set_page_config(
 # 디자인
 # -----------------------------
 st.markdown("""
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
 
-html, body, [class*="css"] {
-    font-family: 'Noto Sans KR', sans-serif;
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap');
+
+html, body, [class*="css"], p, label, li, span {
+    font-family: 'Noto Sans KR', sans-serif !important;
+    color: #17251F !important;
 }
+
 .stApp {
-    background: #f4f7f2;
+    background: #F4F7F2;
+    color: #17251F !important;
 }
+
 .block-container {
     max-width: 1100px;
     padding-top: 2rem;
 }
+
+/* 메인 화면 */
 .hero {
-    background: linear-gradient(130deg,#102c27,#176b51);
+    background: linear-gradient(130deg, #092D25, #116044);
     padding: 55px 35px;
     border-radius: 24px;
-    color: white;
+    color: #FFFFFF !important;
     text-align: center;
 }
+
 .hero h1 {
-    font-size: clamp(38px,7vw,70px);
+    color: #FFFFFF !important;
+    font-size: clamp(38px, 7vw, 70px);
     font-weight: 900;
     letter-spacing: -3px;
 }
-.hero p {
-    color: #d4eee0;
-    font-size: 18px;
+
+.hero h2 {
+    color: #FFFFFF !important;
+    font-weight: 800;
 }
+
+.hero p {
+    color: #FFFFFF !important;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* 제목 */
+h1, h2, h3, h4 {
+    color: #102D26 !important;
+    font-weight: 900 !important;
+}
+
+/* 본문 */
+.stMarkdown p, .stMarkdown li {
+    color: #17251F !important;
+    font-weight: 500;
+    line-height: 1.8;
+}
+
+/* 카드 */
 .section {
     padding: 24px;
-    background: white;
+    background: #FFFFFF;
     border-radius: 18px;
     margin: 14px 0;
-    border: 1px solid #e4ebe3;
+    border: 1px solid #D5E0D8;
+    color: #17251F !important;
 }
+
 .tag {
-    color: #19865d;
+    color: #FFFFFF !important;
     font-weight: 900;
     letter-spacing: 2px;
 }
+
 .small {
-    color: #708078;
-    font-size: 13px;
+    color: #35483E !important;
+    font-size: 14px;
+    font-weight: 600;
 }
+
+/* 입력창 */
+.stSelectbox label,
+.stRadio label,
+.stMultiSelect label {
+    color: #102D26 !important;
+    font-weight: 800 !important;
+}
+
+.stSelectbox div,
+.stRadio div {
+    color: #17251F !important;
+}
+
+/* 버튼 */
 .stButton button {
+    background: #126344;
+    color: #FFFFFF !important;
+    border: none;
     border-radius: 12px;
     min-height: 45px;
-    font-weight: 700;
+    font-weight: 800;
+}
+
+.stButton button p {
+    color: #FFFFFF !important;
+}
+
+.stButton button:hover {
+    background: #0A402E;
+    border: 2px solid #0A402E;
+}
+
+/* 안내문 */
+.stAlert p {
+    color: #17251F !important;
+    font-weight: 600;
+}
+
+/* 점수 */
+[data-testid="stMetricValue"] {
+    color: #075B3B !important;
+    font-weight: 900 !important;
+}
+
+[data-testid="stMetricLabel"] {
+    color: #263D32 !important;
+    font-weight: 700 !important;
+}
+
+/* 펼침 메뉴 */
+[data-testid="stExpander"] {
+    background: #FFFFFF;
+    border: 1px solid #D5E0D8;
+    border-radius: 12px;
+}
+
+[data-testid="stExpander"] summary {
+    color: #102D26 !important;
+    font-weight: 800;
+}
+
+/* 진행률 */
+.stProgress > div > div > div {
+    background: #138052;
+}
+
+/* 하단 글씨 */
+.stCaption {
+    color: #46574D !important;
+    font-weight: 500;
 }
 </style>
+
 """, unsafe_allow_html=True)
 
 # -----------------------------
