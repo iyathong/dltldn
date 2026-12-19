@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GREEN SMART YEOSU</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, "Malgun Gothic", sans-serif;
+  background: #071725;
+  color: white;
+  line-height: 1.8;
+}
+header {
+  padding: 25px 8%;
+  background: #0d2a3d;
+  border-bottom: 1px solid #285066;
+}
+.logo {
+  color: #5ee6b0;
+  font-size: 25px;
+  font-weight: bold;
+}
+.subtitle { color: #86b9cb; font-size: 12px; }
+.hero {
+  padding: 90px 8%;
+  background: linear-gradient(120deg,#071725,#123d4c);
+  text-align: center;
+}
+.hero h1 { font-size: clamp(30px,5vw,55px); }
+.hero h1 span { color: #5ee6b0; }
+.hero p { color: #bdd1db; }
+button {
+  background: #36c995;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+  color: #071725;
+}
+button:hover { background: #75efc0; }
+main {
+  max-width: 900px;
+  margin: auto;
+  padding: 35px 20px;
+}
+.progress {
+  height: 5px;
+  background: #294457;
+  border-radius: 10px;
+  margin: 15px 0 30px;
+}
+.progress-bar {
+  height: 5px;
+  background: #5ee6b0;
+  width: 16.66%;
+  border-radius: 10px;
+  transition: .3s;
+}
+.tag {
+  color: #5ee6b0;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+h2 { font-size: 29px; }
+.photo {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 13px;
+  margin: 15px 0;
+}
+.description {
+  background: #102f43;
+  padding: 23px;
+  border-radius: 12px;
+  margin: 20px 0;
+  color: #e4f1f5;
+}
+.key {
+  background: #123c3c;
+  border-left: 4px solid #5ee6b0;
+  padding: 15px;
+  border-radius: 8px;
+  color: #c5e9dc;
+}
+.controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 25px;
+}
+.secondary {
+  background: #294457;
+  color: white;
+}
+.quiz-card {
+  background: #102f43;
+  padding: 22px;
+  border-radius: 13px;
+  margin: 20px 0;
+}
+.option {
+  display: block;
+  width: 100%;
+  background: #183a4e;
+  color: white;
+  border: 1px solid #345267;
+  text-align: left;
+  margin: 9px 0;
+}
+.option.selected {
+  background: #1b594d;
+  border: 2px solid #5ee6b0;
+}
+.option:disabled { cursor: default; opacity: 1; }
+.feedback {
+  color: #a9e5c9;
+  padding: 10px 0;
+}
+footer {
+  background: #0d2a3d;
+  text-align: center;
+  padding: 35px 20px;
+  color: #bdd1db;
+}
+footer h2 { color: #5ee6b0; }
+.hidden { display: none; }
+@media(max-width:600px) {
+  .hero { padding: 60px 20px; }
+  h2 { font-size: 24px; }
+  main { padding: 25px 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">YEOSU FUTURE</div>
+  <div class="subtitle">SUSTAINABLE INDUSTRIAL COMPLEX</div>
+</header>
+
+<section class="hero">
+  <div class="tag">SUSTAINABLE FUTURE 2050</div>
+  <h1>여수국가산업단지의<br><span>새로운 미래</span></h1>
+  <p>
+    우리가 사용하는 배구공의 소재부터<br>
+    친환경 미래 산업도시까지
+  </p>
+  <button onclick="document.getElementById('story').scrollIntoView({behavior:'smooth'})">
+    미래 이야기 시작하기 →
+  </button>
+</section>
+
+<main id="story">
+  <div class="tag">FUTURE STORY</div>
+  <div id="counter">01 / 06</div>
+  <div class="progress">
+    <div class="progress-bar" id="progress"></div>
+  </div>
+
+  <div id="content"></div>
+
+  <div class="controls">
+    <button class="secondary" id="prev" onclick="move(-1)">← 이전</button>
+    <button id="next" onclick="move(1)">다음 내용 →</button>
+  </div>
+</main>
+
+<main id="quiz">
+  <div class="tag">FINAL QUIZ</div>
+  <h2>얼마나 이해했을까요?</h2>
+  <p>지금까지 살펴본 여수산단의 미래에 대한 퀴즈를 풀어보세요.</p>
+  <div id="questions"></div>
+  <button id="submit" onclick="gradeQuiz()">정답 확인하기</button>
+  <div id="result"></div>
+</main>
+
+<footer>
+  <h2>GREEN SMART YEOSU</h2>
+  <h3>환경을 지키는 산업, 미래를 만드는 여수.</h3>
+  <p>
+    환경과 경제가 함께 성장하는<br>
+    지속가능한 미래 산업도시를 향하여.
+  </p>
+  <small>YEOSU NATIONAL INDUSTRIAL COMPLEX · FUTURE VISION</small>
+</footer>
+
+<script>
+const stories = [
+{
+ title:"배구공 소재와 여수산단",
+ sub:"VOLLEYBALL MATERIAL",
+ image:"",
+ body:"우리가 사용하는 배구공은 여러 가지 화학 소재를 이용해 만들어집니다. 이러한 소재를 생산하는 석유화학 산업은 우리 생활과 밀접하게 연결되어 있습니다. 여수국가산업단지는 다양한 석유화학 원료와 제품을 생산하며 우리나라 산업 발전에 중요한 역할을 하고 있습니다.",
+ key:"일상생활 속 제품과 여수국가산업단지의 연결"
+},
+{
+ title:"현재 여수산단의 모습",
+ sub:"CURRENT INDUSTRY",
+ image:"https://images.unsplash.com/photo-1513828583688-c52646f5e9b5?w=1200",
+ body:"현재 여수국가산업단지는 석유화학 산업을 중심으로 운영되고 있습니다. 하지만 많은 에너지 사용과 탄소 배출, 대기오염 및 폐수 문제, 노후 설비에 따른 안전 문제 등 해결해야 할 과제가 있습니다. 이제는 산업의 성장뿐만 아니라 환경과 안전도 함께 생각해야 합니다.",
+ key:"산업 발전과 환경 보호의 균형"
+},
+{
+ title:"친환경 에너지로의 변화",
+ sub:"GREEN ENERGY",
+ image:"https://images.unsplash.com/photo-1509391366360-2e959784a276?w=1200",
+ body:"미래의 여수산단은 화석연료에 대한 의존도를 낮추고 수소에너지와 태양광, 풍력 등 친환경 에너지의 활용을 확대해야 합니다. 또한 탄소 포집·활용·저장 기술을 도입하여 공장에서 발생하는 이산화탄소를 줄일 수 있습니다.",
+ key:"수소에너지 · 재생에너지 · 탄소중립"
+},
+{
+ title:"AI 스마트 산업단지",
+ sub:"SMART FACTORY",
+ image:"https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?w=1200",
+ body:"인공지능과 로봇, 사물인터넷 등의 첨단기술을 공장에 도입하면 생산 과정을 더욱 효율적으로 관리할 수 있습니다. 로봇이 위험한 작업을 대신하고 스마트 센서가 설비 이상과 화학물질 누출을 조기에 감지하면 더욱 안전한 산업 환경을 만들 수 있습니다.",
+ key:"AI · 로봇 · 자동화 · 안전관리"
+},
+{
+ title:"자원순환과 환경 보호",
+ sub:"CIRCULAR ECONOMY",
+ image:"https://images.unsplash.com/photo-1532996122724-e3c354a0b15a?w=1200",
+ body:"공장에서 발생하는 폐기물을 단순히 버리는 대신 새로운 자원으로 활용하는 것이 중요합니다. 폐플라스틱을 재활용 원료로 사용하고, 한 공장에서 발생한 폐열을 다른 공장에서 활용할 수 있습니다. 또한 폐수 정화시설을 강화하고 여수의 바다와 자연환경을 보호해야 합니다.",
+ key:"폐기물 재활용 · 폐수 정화 · 해양 생태계 보호"
+},
+{
+ title:"미래의 여수국가산업단지",
+ sub:"FUTURE YEOSU",
+ image:"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1200",
+ body:"앞으로 여수국가산업단지는 기존 석유화학 산업의 장점을 유지하면서 친환경 소재와 에너지, 첨단기술을 결합한 산업단지로 발전해야 합니다. 배구공과 같은 생활 속 제품의 소재도 재활용 원료와 환경 부담이 적은 소재를 활용하는 방향으로 발전할 수 있습니다. 환경과 경제가 함께 성장하는 지속가능한 산업도시가 우리가 만들어 갈 미래입니다.",
+ key:"친환경 소재와 첨단기술이 함께하는 지속가능한 산업도시"
+}
+];
+
+let current = 0;
+
+function renderStory() {
+ const s = stories[current];
+ document.getElementById("counter").textContent =
+   String(current+1).padStart(2,"0")+" / 06";
+ document.getElementById("progress").style.width =
+   ((current+1)/6*100)+"%";
+
+ let photo = s.image
+   ? `<img class="photo" src="${s.image}" alt="${s.title}" onerror="this.style.display='none'">`
+   : "";
+
+ document.getElementById("content").innerHTML = `
+   <div class="tag">${s.sub}</div>
+   <h2>${s.title}</h2>
+   ${photo}
+   <div class="description">${s.body}</div>
+   <div class="key"><b>핵심 내용</b><br>${s.key}</div>
+ `;
+
+ document.getElementById("prev").disabled = current===0;
+ document.getElementById("next").textContent =
+   current===5 ? "처음으로 ↻" : "다음 내용 →";
+}
+
+function move(direction) {
+ if(current===5 && direction===1) {
+   current=0;
+ } else {
+   current=Math.max(0,Math.min(5,current+direction));
+ }
+ renderStory();
+}
+
+const questions = [
+ {
+  q:"미래 여수산단에서 탄소 배출을 줄이기 위해 확대할 에너지는?",
+  options:["석탄에너지","수소에너지","중유에너지"],
+  answer:1,
+  explain:"수소에너지와 재생에너지는 화석연료 의존도를 줄이는 에너지 전환의 중요한 수단입니다."
+ },
+ {
+  q:"AI와 로봇을 공장에 도입하면 어떤 효과를 기대할 수 있을까요?",
+  options:["위험한 작업의 자동화와 안전성 향상","폐기물 무조건 증가","환경오염 무조건 증가"],
+  answer:0,
+  explain:"AI와 로봇은 위험 작업을 자동화하고 설비 이상을 미리 감지하는 데 도움을 줄 수 있습니다."
+ },
+ {
+  q:"미래 여수산단이 추구해야 할 가장 바람직한 모습은?",
+  options:["생산량만 늘리는 산업단지","공장 수만 늘리는 산업단지","환경과 경제가 함께 발전하는 산업단지"],
+  answer:2,
+  explain:"지속가능한 산업단지는 경제 발전과 환경 보호를 함께 추구해야 합니다."
+ }
+];
+
+let selections = {};
+
+function renderQuiz() {
+ document.getElementById("questions").innerHTML =
+ questions.map((q,i)=>`
+ <div class="quiz-card">
+   <div class="tag">QUESTION 0${i+1}</div>
+   <h3>${q.q}</h3>
+   ${q.options.map((o,j)=>`
+    <button class="option ${selections[i]===j?"selected":""}"
+      onclick="selectAnswer(${i},${j})">
+      ${["①","②","③"][j]} ${o}
+    </button>
+   `).join("")}
+   <div id="feedback${i}"></div>
+ </div>
+ `).join("");
+}
+
+function selectAnswer(i,j) {
+ selections[i]=j;
+ renderQuiz();
+}
+
+function gradeQuiz() {
+ if(Object.keys(selections).length!==3) {
+   alert("세 문제 모두 답을 선택해주세요.");
+   return;
+ }
+
+ let score=0;
+ questions.forEach((q,i)=>{
+   if(selections[i]===q.answer) score++;
+   document.getElementById("feedback"+i).innerHTML =
+     `<div class="feedback">
+       <b>${selections[i]===q.answer?"정답입니다!":"아쉽지만 오답입니다."}</b><br>
+       정답: ${q.options[q.answer]}<br>
+       ${q.explain}
+     </div>`;
+ });
+
+ document.getElementById("result").innerHTML =
+   `<div class="description">
+     <h2>🏆 ${score} / 3 문제 정답!</h2>
+     여수국가산업단지의 미래에 대해 알아보았습니다.
+   </div>
+   <button onclick="resetQuiz()">퀴즈 다시 풀기</button>`;
+
+ document.querySelectorAll(".option").forEach(b=>b.disabled=true);
+ document.getElementById("submit").style.display="none";
+}
+
+function resetQuiz() {
+ selections={};
+ document.getElementById("result").innerHTML="";
+ document.getElementById("submit").style.display="inline-block";
+ renderQuiz();
+}
+
+renderStory();
+renderQuiz();
+</script>
+</body>
+</html>
